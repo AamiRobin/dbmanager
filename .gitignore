@@ -20,22 +20,68 @@
 # production
 /build
 
-# misc
-.DS_Store
-*.pem
+# typescript
+*.tsbuildinfo
+next-env.d.ts
 
-# debug
+# environment files & local overrides (keep .env.example template tracked)
+.env*
+!.env.example
+docker-compose.override.yml
+docker-compose.override.yaml
+compose.override.yml
+compose.override.yaml
+
+# local metadata DB, persistent volumes & backup snapshots
+/.data/
+/data/
+/backups/
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+# database dumps & exports (opt in explicitly if adding committed migrations)
+*.sql
+*.sql.gz
+*.dump
+*.dump.gz
+*.bak
+
+# keys, certificates & secret files
+*.pem
+*.key
+*.crt
+*.csr
+*.p12
+*.pfx
+*.jks
+id_rsa*
+id_ed25519*
+/.secrets/
+/secrets/
+
+# debug & logs
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
-.env*
+# temp, OS & editor files
+/tmp/
+/.tmp/
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*.swo
 
 # vercel
 .vercel
-
-# typescript
-*.tsbuildinfo
-next-env.d.ts

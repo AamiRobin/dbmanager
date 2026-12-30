@@ -1,0 +1,68 @@
+services:
+  dbmanager:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      # NOTE: Docker Compose interpolates '$' variables. Prefer the '$'-free scrypt hash format
+      # from .env.example, or escape every '$' as '$$' if using bcrypt ($2b$12$...).
+      ADMIN_PASSWORD_HASH: ${ADMIN_PASSWORD_HASH:?Set ADMIN_PASSWORD_HASH in .env}
+      SESSION_SECRET: ${SESSION_SECRET:?Set SESSION_SECRET (64-char hex) in .env}
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY:?Set ENCRYPTION_KEY (64-char hex) in .env}
+      DATA_DIR: /app/data
+      # Set COOKIE_SECURE=true in production behind HTTPS/Traefik (Dokploy)
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      CRON_SECRET: ${CRON_SECRET:-}
+      TRUST_PROXY: ${TRUST_PROXY:-true}
+      TRUST_PROXY_HOPS: ${TRUST_PROXY_HOPS:-1}
+      SQLITE_ALLOWED_ROOTS: ${SQLITE_ALLOWED_ROOTS:-}
+      DISABLE_BACKUP_SCHEDULER: ${DISABLE_BACKUP_SCHEDULER:-false}
+    volumes:
+      - dbmanager_data:/app/data
+    networks:
+      - dbmanager-net
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:16-alpine
+    profiles: ["databases"]
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: devpassword
+      POSTGRES_DB: postgres
+    networks:
+      - dbmanager-net
+
+  mariadb:
+    image: mariadb:11
+    profiles: ["databases"]
+    environment:
+      MARIADB_ROOT_PASSWORD: devpassword
+    networks:
+      - dbmanager-net
+
+  mongodb:
+    image: mongo:7
+    profiles: ["databases"]
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: devpassword
+    networks:
+      - dbmanager-net
+
+  redis:
+    image: redis:7-alpine
+    profiles: ["databases"]
+    command: ["redis-server", "--requirepass", "devpassword"]
+    networks:
+      - dbmanager-net
+
+volumes:
+  dbmanager_data:
+
+networks:
+  dbmanager-net:
+    driver: bridge
