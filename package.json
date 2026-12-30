@@ -25,7 +25,7 @@
     "@radix-ui/react-slot": "^1.5.6",
     "@radix-ui/react-tabs": "^1.2.8",
     "@radix-ui/react-tooltip": "^1.5.3",
-    "@tanstack/react-table": "^8.21.3",
+    "@tanstack/react-table": "^9.3.8",
     "@uiw/react-codemirror": "^4.25.20",
     "bcryptjs": "^3.0.3",
     "better-sqlite3": "^13.2.0",
