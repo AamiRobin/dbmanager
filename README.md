@@ -18,7 +18,7 @@
   <img src="https://img.shields.io/badge/React-19-149ECA?style=flat-square&logo=react&logoColor=white" alt="React 19" />
   <img src="https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript 5" />
   <img src="https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4" />
-  <img src="https://img.shields.io/badge/Docker-Node_22_Alpine-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker Node 22 Alpine" />
+  <img src="https://img.shields.io/badge/Docker-Node_24_Alpine-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker Node 24 Alpine" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow?style=flat-square" alt="MIT License" /></a>
 </p>
 
@@ -49,8 +49,6 @@
   <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/dashboard-light.png" />
   <img alt="DB Manager Dashboard — Live health probes and one-click project provisioning" src="docs/screenshots/dashboard-dark.png" width="100%" />
 </picture>
-
-<sub><em>Automatic light / dark preview — switches with your GitHub theme.</em></sub>
 
 </div>
 
@@ -146,7 +144,7 @@ Self-hosting databases on **Dokploy** shouldn't mean juggling pgAdmin, Adminer, 
 </div>
 
 <details>
-<summary><strong>Preview Light Mode Dashboard &amp; Sign-In Screen (<code>login-05</code>)</strong></summary>
+<summary><strong>Preview Light Mode Dashboard &amp; Sign-In Screen</strong></summary>
 
 <br />
 
@@ -160,7 +158,7 @@ Self-hosting databases on **Dokploy** shouldn't mean juggling pgAdmin, Adminer, 
     <td width="50%" align="center">
       <img src="docs/screenshots/login.png" alt="Admin Login Screen" />
       <br />
-      <strong>Admin Login (<code>login-05</code>)</strong>
+      <strong>Admin Login</strong>
     </td>
   </tr>
 </table>
@@ -266,7 +264,7 @@ openssl rand -hex 24
 | Setting | Recommended Value |
 | :--- | :--- |
 | **Source** | Your Git repo URL, branch `main`, build path `/` |
-| **Build Type** | `Dockerfile` (multi-stage `node:22-alpine`, non-root UID `1001`) |
+| **Build Type** | `Dockerfile` (multi-stage `node:24-alpine`, non-root UID `1001`) |
 | **Container Port** | `3000` |
 | **Environment** | Required variables from [Environment Variables](#4-environment-variables) |
 | **Volume Mount** | **Named Volume** → Mount Path: `/app/data` |
@@ -518,7 +516,7 @@ npm run build       # Production Next.js standalone build
 
 ```text
 .
-├── Dockerfile                   # Multi-stage node:22-alpine standalone image (non-root UID 1001)
+├── Dockerfile                   # Multi-stage node:24-alpine standalone image (non-root UID 1001)
 ├── docker-compose.yml           # Local/Dokploy Compose with optional --profile databases
 ├── .env.example                 # Complete environment variable template
 ├── docs/
@@ -528,15 +526,15 @@ npm run build       # Production Next.js standalone build
     ├── instrumentation.ts       # Starts UTC backup scheduler & graceful WAL checkpoint shutdown
     ├── proxy.ts                 # Auth redirect guard, CSRF origin checks & security headers
     ├── app/
-    │   ├── login/               # shadcn login-05 inspired sign-in page
+    │   ├── login/               # Admin sign-in page
     │   ├── page.tsx             # Server Dashboard with live health & latency probes
     │   ├── projects/            # Projects registry & detail view (vault, snippets, reset, restore)
     │   ├── servers/             # Connection registry & split-pane DB workspace (/servers/[id])
     │   ├── backups/             # Local & S3/R2 destinations, cron schedules, backup history
     │   ├── audit/               # Immutable security & operations audit log
-    │   └── api/                 # 35 guarded Route Handlers
+    │   └── api/                 # Guarded API Route Handlers
     ├── components/
-    │   ├── login-form.tsx       # Adapted login-05 auth form wired to /api/auth/login
+    │   ├── login-form.tsx       # Auth form wired to /api/auth/login
     │   ├── ui/                  # shadcn/ui primitives (incl. Field primitives)
     │   └── workspace/           # Sidebar tree, TanStack grid, CodeMirror runner, ER map & DDL
     └── lib/
@@ -563,17 +561,17 @@ npm run build       # Production Next.js standalone build
 
 ## Credits & Acknowledgments
 
-DB Manager is created and maintained by **[AamiRobin](https://github.com/AamiRobin)** and stands on the shoulders of awesome open-source projects and maintainers:
+Maintained by **[AamiRobin](https://github.com/AamiRobin)**. Built with the following open-source projects:
 
-- **Ecosystem & Deployment**: [Dokploy](https://dokploy.com) & the self-hosting community for making private server orchestration effortless
-- **Framework & UI**: [Next.js](https://nextjs.org), [React](https://react.dev), [Tailwind CSS](https://tailwindcss.com), [shadcn/ui](https://ui.shadcn.com) (including the `login-05` layout), [Radix UI](https://www.radix-ui.com), [Lucide](https://lucide.dev), and [Sonner](https://sonner.emilkowal.ski)
+- **Ecosystem & Deployment**: [Dokploy](https://dokploy.com)
+- **Framework & UI**: [Next.js](https://nextjs.org), [React](https://react.dev), [Tailwind CSS](https://tailwindcss.com), [shadcn/ui](https://ui.shadcn.com), [Radix UI](https://www.radix-ui.com), [Lucide](https://lucide.dev), and [Sonner](https://sonner.emilkowal.ski)
 - **Data Grid & Editor**: [TanStack Table](https://tanstack.com/table), [CodeMirror](https://codemirror.net) / [`@uiw/react-codemirror`](https://github.com/uiwjs/react-codemirror), and [`react-resizable-panels`](https://github.com/bvaughn/react-resizable-panels)
 - **Storage, Validation & Security**: [Drizzle ORM](https://orm.drizzle.team), [`better-sqlite3`](https://github.com/WiseLibs/better-sqlite3), [`jose`](https://github.com/panva/jose), [`bcryptjs`](https://github.com/dcodeIO/bcrypt.js), [Zod](https://zod.dev), and [Vitest](https://vitest.dev)
 - **Database Drivers**: [`pg`](https://node-postgres.com), [`mysql2`](https://sidorares.github.io/node-mysql2), [`mongodb`](https://www.mongodb.com/docs/drivers/node), [`ioredis`](https://github.com/redis/ioredis), and [`@libsql/client`](https://github.com/tursodatabase/libsql-client-ts)
 
 ### Contributing
 
-Found a bug, security edge case, or Dokploy quirk? Contributions, issues, and pull requests are welcome — read [CONTRIBUTING.md](CONTRIBUTING.md), [open an issue](https://github.com/AamiRobin/dbmanager/issues), or [submit a PR](https://github.com/AamiRobin/dbmanager/pulls). For security issues, please report them privately via [SECURITY.md](SECURITY.md). A big thank you to everyone who tests, reports bugs, and shares feedback to make this tool better.
+Contributions, bug reports, and pull requests are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md), [open an issue](https://github.com/AamiRobin/dbmanager/issues), or [submit a PR](https://github.com/AamiRobin/dbmanager/pulls). Report security issues privately via [SECURITY.md](SECURITY.md).
 
 ## License
 
@@ -582,17 +580,12 @@ Released under the [MIT License](LICENSE) © 2026 [AamiRobin](https://github.com
 ---
 
 <div align="center">
-
-<p>
-  <strong>Built with ❤️ for self-hosters &amp; the <a href="https://dokploy.com">Dokploy</a> community by <a href="https://github.com/AamiRobin">AamiRobin</a>.</strong>
-</p>
-
-<p>
-  <sub>If this project saved you time, consider giving it a ⭐ on <a href="https://github.com/AamiRobin/dbmanager">GitHub</a>.</sub>
-</p>
-
-<p>
-  <sub><a href="#top">↑ Back to top</a></sub>
-</p>
-
+  <sub>
+    <a href="https://github.com/AamiRobin/dbmanager">GitHub</a> ·
+    <a href="https://github.com/AamiRobin/dbmanager/issues">Issues</a> ·
+    <a href="CONTRIBUTING.md">Contributing</a> ·
+    <a href="SECURITY.md">Security</a> ·
+    <a href="LICENSE">MIT License</a> ·
+    <a href="#top">↑ Back to top</a>
+  </sub>
 </div>

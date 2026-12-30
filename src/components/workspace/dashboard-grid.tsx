@@ -410,31 +410,33 @@ export function DashboardGrid({
       )}
 
       {initialServers.length === 0 ? (
-        <Card className="border-dashed py-8">
-          <CardHeader className="items-center text-center">
-            <div className="mb-2 flex size-12 items-center justify-center rounded-xl border bg-muted/50">
+        <Card className="border-dashed py-12">
+          <CardContent className="flex flex-col items-center gap-3 text-center">
+            <div className="flex size-12 items-center justify-center rounded-xl border bg-muted/50">
               <Database className="size-6 text-muted-foreground" />
             </div>
-            <CardTitle className="text-lg">
-              No database servers registered yet
-            </CardTitle>
-            <CardDescription className="max-w-md">
-              Connect your Dokploy internal services (like{" "}
-              <code className="font-mono text-xs text-foreground">
-                shared-postgres-xxxx:5432
-              </code>
-              ) or any PostgreSQL, MariaDB/MySQL, MongoDB, Redis, or
-              SQLite/libSQL instance.
-            </CardDescription>
-          </CardHeader>
-          <CardFooter className="justify-center">
-            <Button asChild>
-              <Link href="/servers">
-                <Plus className="size-4" />
-                Add Your First Server
-              </Link>
-            </Button>
-          </CardFooter>
+            <div className="space-y-1.5">
+              <h2 className="text-lg font-semibold">
+                No database servers registered yet
+              </h2>
+              <p className="mx-auto max-w-md text-sm text-muted-foreground">
+                Connect your Dokploy internal services (like{" "}
+                <code className="font-mono text-xs text-foreground">
+                  shared-postgres-xxxx:5432
+                </code>
+                ) or any PostgreSQL, MariaDB/MySQL, MongoDB, Redis, or
+                SQLite/libSQL instance.
+              </p>
+            </div>
+            <div className="pt-2">
+              <Button asChild>
+                <Link href="/servers">
+                  <Plus className="size-4" />
+                  Add Your First Server
+                </Link>
+              </Button>
+            </div>
+          </CardContent>
         </Card>
       ) : (
         <div className="space-y-4">

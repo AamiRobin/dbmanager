@@ -545,26 +545,28 @@ export function ServersManager({
       )}
 
       {servers.length === 0 ? (
-        <Card className="border-dashed py-8">
-          <CardHeader className="items-center text-center">
-            <div className="mb-2 flex size-12 items-center justify-center rounded-xl border bg-muted/50">
+        <Card className="border-dashed py-12">
+          <CardContent className="flex flex-col items-center gap-3 text-center">
+            <div className="flex size-12 items-center justify-center rounded-xl border bg-muted/50">
               <Database className="size-6 text-muted-foreground" />
             </div>
-            <CardTitle className="text-lg">No servers configured</CardTitle>
-            <CardDescription className="max-w-md">
-              Add a Dokploy internal hostname (e.g.{" "}
-              <code className="font-mono text-xs text-foreground">
-                shared-postgres-xxxx:5432
-              </code>
-              ), a full connection URI, or a local/libSQL database.
-            </CardDescription>
-          </CardHeader>
-          <CardFooter className="justify-center">
-            <Button type="button" onClick={openAddDialog}>
-              <Plus className="size-4" />
-              Add Database Server
-            </Button>
-          </CardFooter>
+            <div className="space-y-1.5">
+              <h2 className="text-lg font-semibold">No servers configured</h2>
+              <p className="mx-auto max-w-md text-sm text-muted-foreground">
+                Add a Dokploy internal hostname (e.g.{" "}
+                <code className="font-mono text-xs text-foreground">
+                  shared-postgres-xxxx:5432
+                </code>
+                ), a full connection URI, or a local/libSQL database.
+              </p>
+            </div>
+            <div className="pt-2">
+              <Button type="button" onClick={openAddDialog}>
+                <Plus className="size-4" />
+                Add Database Server
+              </Button>
+            </div>
+          </CardContent>
         </Card>
       ) : (
         <Card className="gap-0 overflow-hidden py-0 shadow-xs">
