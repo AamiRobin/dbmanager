@@ -13,12 +13,13 @@
 </p>
 
 <p>
+  <a href="https://github.com/AamiRobin/dbmanager/actions/workflows/ci.yml"><img src="https://github.com/AamiRobin/dbmanager/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <img src="https://img.shields.io/badge/Next.js-16-000000?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js 16" />
   <img src="https://img.shields.io/badge/React-19-149ECA?style=flat-square&logo=react&logoColor=white" alt="React 19" />
   <img src="https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript 5" />
   <img src="https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4" />
   <img src="https://img.shields.io/badge/Docker-Node_22_Alpine-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker Node 22 Alpine" />
-  <img src="https://img.shields.io/badge/Vitest-162_passing-6E9F18?style=flat-square&logo=vitest&logoColor=white" alt="Vitest 162 passing" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow?style=flat-square" alt="MIT License" /></a>
 </p>
 
 <p>
@@ -37,7 +38,8 @@
   <a href="#deploying-on-dokploy"><strong>Deploy on Dokploy</strong></a> ·
   <a href="#automated-backups--cron"><strong>Backups</strong></a> ·
   <a href="#security-architecture"><strong>Security</strong></a> ·
-  <a href="#credits--acknowledgments"><strong>Credits</strong></a>
+  <a href="#credits--acknowledgments"><strong>Credits</strong></a> ·
+  <a href="#license"><strong>License</strong></a>
 </p>
 
 <br />
@@ -571,7 +573,11 @@ DB Manager is created and maintained by **[AamiRobin](https://github.com/AamiRob
 
 ### Contributing
 
-Found a bug, security edge case, or Dokploy quirk? Contributions, issues, and pull requests are welcome — feel free to open an issue or submit a PR with clear steps to reproduce. A big thank you to everyone who tests, reports bugs, and shares feedback to make this tool better.
+Found a bug, security edge case, or Dokploy quirk? Contributions, issues, and pull requests are welcome — feel free to [open an issue](https://github.com/AamiRobin/dbmanager/issues) or [submit a PR](https://github.com/AamiRobin/dbmanager/pulls) with clear steps to reproduce. A big thank you to everyone who tests, reports bugs, and shares feedback to make this tool better.
+
+## License
+
+Released under the [MIT License](LICENSE) © 2026 [AamiRobin](https://github.com/AamiRobin).
 
 ---
 
@@ -582,7 +588,7 @@ Found a bug, security edge case, or Dokploy quirk? Contributions, issues, and pu
 </p>
 
 <p>
-  <sub>If this project saved you time, consider giving it a ⭐ on GitHub.</sub>
+  <sub>If this project saved you time, consider giving it a ⭐ on <a href="https://github.com/AamiRobin/dbmanager">GitHub</a>.</sub>
 </p>
 
 <p>
