@@ -573,7 +573,7 @@ DB Manager is created and maintained by **[AamiRobin](https://github.com/AamiRob
 
 ### Contributing
 
-Found a bug, security edge case, or Dokploy quirk? Contributions, issues, and pull requests are welcome — feel free to [open an issue](https://github.com/AamiRobin/dbmanager/issues) or [submit a PR](https://github.com/AamiRobin/dbmanager/pulls) with clear steps to reproduce. A big thank you to everyone who tests, reports bugs, and shares feedback to make this tool better.
+Found a bug, security edge case, or Dokploy quirk? Contributions, issues, and pull requests are welcome — read [CONTRIBUTING.md](CONTRIBUTING.md), [open an issue](https://github.com/AamiRobin/dbmanager/issues), or [submit a PR](https://github.com/AamiRobin/dbmanager/pulls). For security issues, please report them privately via [SECURITY.md](SECURITY.md). A big thank you to everyone who tests, reports bugs, and shares feedback to make this tool better.
 
 ## License
 

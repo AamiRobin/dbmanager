@@ -1,0 +1,58 @@
+name: Bug Report
+description: Report a bug, crash, or Dokploy deployment issue
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug! Please **redact passwords, URIs, tokens, and keys** before submitting.
+        For security vulnerabilities, use [Security Advisories](https://github.com/AamiRobin/dbmanager/security/advisories/new) instead.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the bug and what you expected to happen instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Go to ...
+        2. Click ...
+        3. See error ...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: engine
+    attributes:
+      label: Database engine (if applicable)
+      options:
+        - N/A (UI / Auth / Backups / Deployment)
+        - PostgreSQL
+        - MariaDB
+        - MySQL
+        - MongoDB
+        - Redis
+        - SQLite / libSQL
+
+  - type: dropdown
+    id: deployment
+    attributes:
+      label: Deployment method
+      options:
+        - Dokploy Application (Dockerfile)
+        - Dokploy Compose Stack
+        - Local Docker Compose
+        - Local Node.js (npm run dev / start)
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots (redacted)
+      render: shell
+      placeholder: Paste relevant browser console or container log lines here

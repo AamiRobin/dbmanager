@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security Vulnerability (Private Report)
+    url: https://github.com/AamiRobin/dbmanager/security/advisories/new
+    about: Please report security issues privately through GitHub Security Advisories.
+  - name: Dokploy Deployment Guide
+    url: https://github.com/AamiRobin/dbmanager#deploying-on-dokploy
+    about: Check setup, environment variables, volume permissions, and troubleshooting first.
