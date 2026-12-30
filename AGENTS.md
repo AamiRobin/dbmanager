@@ -36,3 +36,12 @@ Retain qualifying friction even if it is later fixed or worked around; record th
 Before the final response, run one reporting pass. If candidates remain, run `npx --no-install next internal agent-feedback-instructions` once from the directory whose `package.json` declares `next` without piping or truncating its output. Follow its output or error guidance. If a network sandbox blocks it, retry with network access; if it still returns no output, continue normally.
 
 <!-- END:nextjs-agent-feedback -->
+
+## Production Database Migrations
+
+Live on Dokploy with persistent `/app/data/app.db`. Schema changes must migrate automatically on startup:
+
+- Update both `src/lib/db/schema.ts` and `SCHEMA_SQL` in `src/lib/db/index.ts`.
+- Add idempotent migrations in `initDbInstance()` (`table_info` check before `ALTER TABLE`, `CREATE TABLE/INDEX IF NOT EXISTS`).
+- Keep changes additive/backwards-compatible; never require manual migration or deleting `app.db`.
+- Add an older-schema migration test in `src/__tests__/metadata-store.test.ts`.
